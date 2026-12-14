@@ -1,0 +1,40 @@
+export const authAppearance = {
+  variables: {
+    colorPrimary: "#0f172a",
+    colorText: "#0f172a",
+    colorTextSecondary: "#475569",
+    colorBackground: "#ffffff",
+    colorInputBackground: "#f8fafc",
+    colorInputText: "#0f172a",
+    borderRadius: "0.75rem",
+    spacing: "1.1rem",
+    fontSize: {
+      xs: "0.875rem",
+      sm: "0.95rem",
+      md: "1.0625rem",
+      lg: "1.375rem",
+      xl: "1.75rem",
+    },
+  },
+  elements: {
+    rootBox: "w-full max-w-[460px]",
+    cardBox: "w-full shadow-2xl rounded-2xl border border-white/25 overflow-hidden",
+    card: "bg-white/95 backdrop-blur-md p-7 sm:p-9",
+    headerTitle: "!text-2xl sm:!text-[1.65rem] !font-bold !text-slate-900 !tracking-tight",
+    headerSubtitle: "!text-base !text-slate-600 !mt-1",
+    socialButtonsBlockButton: "!py-3 !rounded-xl !border-slate-200 hover:!bg-slate-50 !transition",
+    socialButtonsBlockButtonText: "!text-[0.95rem] !font-medium !text-slate-800",
+    dividerText: "!text-sm !text-slate-500",
+    formFieldLabel: "!text-[0.95rem] !font-medium !text-slate-800",
+    formFieldInput:
+      "!text-base !py-2.5 !px-3.5 !rounded-xl !border-slate-300 focus:!border-slate-900 focus:!ring-slate-900/15",
+    formFieldAction: "!text-sm !font-medium !text-blue-700 hover:!text-blue-800",
+    formButtonPrimary:
+      "!text-base !font-semibold !py-3 !rounded-xl !bg-slate-900 hover:!bg-slate-800 !text-white !shadow-md !transition",
+    footerActionText: "!text-[0.95rem] !text-slate-600",
+    footerActionLink: "!text-[0.95rem] !font-semibold !text-slate-900 hover:!text-blue-700",
+    identityPreviewText: "!text-base !font-medium !text-slate-900",
+    identityPreviewEditButton: "!text-sm !font-medium",
+    otpCodeFieldInput: "!text-lg !font-semibold",
+  },
+};

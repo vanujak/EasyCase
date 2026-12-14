@@ -8,7 +8,8 @@ import Dashboard from "./pages/dashboard/Dashboard.jsx";
 import Clients from "./pages/dashboard/Clients.jsx";
 import Cases from "./pages/dashboard/Cases.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import NavbarHome from "./components/NavbarHome.jsx";
+import AuthLayout from "./components/AuthLayout.jsx";
+import { authAppearance } from "./constants/clerkAppearance.js";
 
 export default function App() {
   return (
@@ -20,23 +21,29 @@ export default function App() {
       <Route
         path="/login/*"
         element={
-          <div className="min-h-screen flex flex-col bg-gray-50">
-            <NavbarHome />
-            <div className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-              <SignIn routing="path" path="/login" signUpUrl="/signup" fallbackRedirectUrl="/dashboard" />
-            </div>
-          </div>
+          <AuthLayout mode="login">
+            <SignIn
+              routing="path"
+              path="/login"
+              signUpUrl="/signup"
+              fallbackRedirectUrl="/dashboard"
+              appearance={authAppearance}
+            />
+          </AuthLayout>
         }
       />
       <Route
         path="/signup/*"
         element={
-          <div className="min-h-screen flex flex-col bg-gray-50">
-            <NavbarHome />
-            <div className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-              <SignUp routing="path" path="/signup" signInUrl="/login" fallbackRedirectUrl="/onboarding" />
-            </div>
-          </div>
+          <AuthLayout mode="signup">
+            <SignUp
+              routing="path"
+              path="/signup"
+              signInUrl="/login"
+              fallbackRedirectUrl="/onboarding"
+              appearance={authAppearance}
+            />
+          </AuthLayout>
         }
       />
 
