@@ -1,5 +1,5 @@
 import NavbarHome from "./NavbarHome.jsx";
-import BackgroundSlideshow from "./BackgroundSlideshow.jsx";
+import ThemeBackdrop from "./ThemeBackdrop.jsx";
 
 const HIGHLIGHTS = [
   {
@@ -52,22 +52,7 @@ export default function AuthLayout({ mode = "login", children }) {
       <NavbarHome />
 
       <main className="relative isolate flex-1 flex items-center overflow-hidden">
-        <BackgroundSlideshow
-          images={["/hero-1.jpg", "/hero-2.jpg", "/hero-3.jpg"]}
-          interval={5500}
-          fade={900}
-          overlayClassName="bg-gradient-to-br from-slate-950/90 via-slate-900/78 to-blue-950/85"
-        />
-
-        {/* Subtle ambient accents */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -left-24 -z-10 h-96 w-96 rounded-full bg-blue-500/15 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -right-24 -z-10 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl"
-        />
+        <ThemeBackdrop />
 
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
