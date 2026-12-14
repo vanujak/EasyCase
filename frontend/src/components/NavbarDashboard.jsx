@@ -78,11 +78,11 @@ export default function NavbarDashboard() {
             alt="EasyCase logo"
             className="h-11 w-11 object-contain transition-transform duration-200 group-hover:scale-105"
           />
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col leading-none">
             <span className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
               EasyCase
             </span>
-            <span className="hidden sm:inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
+            <span className="hidden sm:block text-[10px] font-semibold uppercase tracking-widest text-slate-400 mt-0.5">
               Workspace
             </span>
           </div>

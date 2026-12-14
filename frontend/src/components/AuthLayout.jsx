@@ -58,11 +58,10 @@ export default function AuthLayout({ mode = "login", children }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Compact intro for mobile/tablet */}
             <div className="lg:hidden text-center max-w-md mx-auto">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-medium tracking-wide text-slate-100 backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-300" />
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300/90">
                 {badge}
-              </span>
-              <h1 className="mt-3 text-3xl font-bold tracking-tight text-white">
+              </p>
+              <h1 className="mt-2.5 text-3xl font-bold tracking-tight text-white">
                 {heading}
               </h1>
               <p className="mt-2 text-base text-slate-200/90">
@@ -72,12 +71,11 @@ export default function AuthLayout({ mode = "login", children }) {
 
             {/* Full legal practice showcase for desktop */}
             <div className="hidden lg:flex lg:col-span-6 flex-col items-start">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-medium text-slate-100 backdrop-blur-sm">
-                <span className="h-2 w-2 rounded-full bg-amber-300" />
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300/90">
                 {badge}
-              </span>
+              </p>
 
-              <h1 className="mt-5 text-4xl xl:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+              <h1 className="mt-3 text-4xl xl:text-5xl font-bold tracking-tight text-white leading-[1.15]">
                 {heading}
               </h1>
 

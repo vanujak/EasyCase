@@ -72,12 +72,11 @@ export default function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Intro & Support Topics */}
             <div className="lg:col-span-5 flex flex-col items-start">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-medium text-slate-100 backdrop-blur-sm">
-                <span className="h-2 w-2 rounded-full bg-amber-300" />
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300/90">
                 EasyCase Support
-              </span>
+              </p>
 
-              <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+              <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]">
                 Get in touch with our team.
               </h1>
 

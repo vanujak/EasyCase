@@ -91,12 +91,11 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Hero Copy */}
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-medium text-slate-100 backdrop-blur-sm">
-                <span className="h-2 w-2 rounded-full bg-amber-300" />
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300/90">
                 Built for Legal Professionals
-              </span>
+              </p>
 
-              <h1 className="mt-6 text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-white leading-[1.1]">
+              <h1 className="mt-4 text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-white leading-[1.1]">
                 Manage cases, clients, and hearings with clarity.
               </h1>
 
@@ -156,11 +155,8 @@ export default function Home() {
             <div className="lg:col-span-5">
               <div className="rounded-2xl border border-white/15 bg-white/8 p-5 sm:p-6 backdrop-blur-md shadow-2xl">
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <div className="flex items-center gap-2.5">
-                    <div className="h-3 w-3 rounded-full bg-emerald-400" />
-                    <span className="text-sm font-semibold text-white">Chambers Overview</span>
-                  </div>
-                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium text-slate-200">
+                  <span className="text-sm font-semibold text-white">Chambers Overview</span>
+                  <span className="text-xs font-medium uppercase tracking-wider text-slate-400">
                     Workspace
                   </span>
                 </div>
@@ -266,8 +262,8 @@ export default function Home() {
                 key={item.step}
                 className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
               >
-                <span className="inline-flex items-center rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-bold tracking-wider text-white">
-                  STEP {item.step}
+                <span className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                  Step {item.step}
                 </span>
                 <h3 className="mt-4 text-lg font-bold text-slate-900">{item.title}</h3>
                 <p className="mt-2 text-base text-slate-600 leading-relaxed">
