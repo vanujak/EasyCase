@@ -21,7 +21,7 @@ export default function App() {
       <Route
         path="/login/*"
         element={
-          <AuthLayout mode="login">
+          <AuthLayout>
             <SignIn
               routing="path"
               path="/login"
@@ -35,7 +35,7 @@ export default function App() {
       <Route
         path="/signup/*"
         element={
-          <AuthLayout mode="signup">
+          <AuthLayout>
             <SignUp
               routing="path"
               path="/signup"

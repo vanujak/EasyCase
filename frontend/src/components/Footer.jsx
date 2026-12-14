@@ -7,7 +7,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-auto border-t border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
           <Link to={isSignedIn ? "/dashboard" : "/"} className="flex items-center gap-2">
             <img
