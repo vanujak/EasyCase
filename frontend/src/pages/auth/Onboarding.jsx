@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUser, useAuth } from "@clerk/react";
 import AppUserButton from "../../components/AppUserButton.jsx";
+import Footer from "../../components/Footer.jsx";
 import { apiFetch } from "../../lib/api.js";
 import { useLawyerProfile } from "../../context/AuthContext.jsx";
 
@@ -84,7 +85,8 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      <div className="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-between items-center px-4">
           <div className="flex items-center gap-2">
@@ -226,6 +228,9 @@ export default function Onboarding() {
           </form>
         </div>
       </div>
+      </div>
+
+      <Footer />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { useAuth } from "@clerk/react";
 import NavbarHome from "../components/NavbarHome.jsx";
 import NavbarDashboard from "../components/NavbarDashboard.jsx";
 import ThemeBackdrop from "../components/ThemeBackdrop.jsx";
+import Footer from "../components/Footer.jsx";
 
 const SUPPORT_TOPICS = [
   {
@@ -233,6 +234,8 @@ export default function Contact() {
           </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

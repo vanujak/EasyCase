@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@clerk/react";
 import NavbarHome from "../components/NavbarHome.jsx";
 import ThemeBackdrop from "../components/ThemeBackdrop.jsx";
+import Footer from "../components/Footer.jsx";
 
 const FEATURES = [
   {
@@ -305,37 +306,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="mt-auto border-t border-slate-200 bg-slate-50">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <img src="/easy-case-logo.png" alt="EasyCase logo" className="h-8 w-8 object-contain" />
-            <span className="text-base font-bold text-slate-900">EasyCase</span>
-            <span className="text-sm text-slate-500">
-              © {new Date().getFullYear()} EasyCase
-            </span>
-          </div>
-          <div className="flex items-center gap-5 text-sm font-medium text-slate-600">
-            <Link to="/contact" className="hover:text-slate-900 transition-colors">
-              Contact Us
-            </Link>
-            {!isSignedIn ? (
-              <>
-                <Link to="/login" className="hover:text-slate-900 transition-colors">
-                  Log in
-                </Link>
-                <Link to="/signup" className="hover:text-slate-900 transition-colors">
-                  Sign up
-                </Link>
-              </>
-            ) : (
-              <Link to="/dashboard" className="hover:text-slate-900 transition-colors">
-                Dashboard
-              </Link>
-            )}
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

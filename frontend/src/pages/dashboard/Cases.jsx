@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import NavbarDashboard from "../../components/NavbarDashboard.jsx";
+import Footer from "../../components/Footer.jsx";
 import { SRI_LANKA_DISTRICTS, SRI_LANKA_PROVINCES } from "../../constants/geo.js";
 import { COURT_TYPES } from "../../constants/courts.js";
 import CaseDetailsOverlay from "../../components/CaseDetailsOverlay.jsx";
@@ -135,10 +136,10 @@ export default function Cases() {
 
   // ---------- UI ----------
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen flex flex-col bg-gray-50">
       <NavbarDashboard />
 
-      <div className="mx-auto max-w-6xl px-4 py-8">
+      <div className="flex-1 w-full mx-auto max-w-6xl px-4 py-8">
 
         {/* === STICKY HEADER SECTION === */}
         <div className="sticky top-0 z-40 bg-gray-50 pb-4 border-b border-gray-50">
@@ -339,6 +340,8 @@ export default function Cases() {
         confirmText={confirmDialog.confirmText}
         variant={confirmDialog.variant}
       />
+
+      <Footer />
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import NavbarDashboard from "../../components/NavbarDashboard.jsx";
+import Footer from "../../components/Footer.jsx";
 import { SRI_LANKA_DISTRICTS } from "../../constants/districts.js";
 import { apiFetch } from "../../lib/api.js";
 
@@ -170,10 +171,10 @@ export default function Clients() {
 
   // ---------- UI ----------
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen flex flex-col bg-gray-50">
       <NavbarDashboard />
 
-      <div className="mx-auto max-w-6xl px-4 py-8">
+      <div className="flex-1 w-full mx-auto max-w-6xl px-4 py-8">
 
         {/* === STICKY HEADER === */}
         <div className="sticky top-0 z-40 bg-gray-50 pb-4 border-b border-gray-50">
@@ -424,6 +425,8 @@ export default function Clients() {
         title={confirmDialog.title}
         message={confirmDialog.message}
       />
+
+      <Footer />
     </main>
   );
 }

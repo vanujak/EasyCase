@@ -1,5 +1,6 @@
 import NavbarHome from "./NavbarHome.jsx";
 import ThemeBackdrop from "./ThemeBackdrop.jsx";
+import Footer from "./Footer.jsx";
 
 const HIGHLIGHTS = [
   {
@@ -112,6 +113,8 @@ export default function AuthLayout({ mode = "login", children }) {
           </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

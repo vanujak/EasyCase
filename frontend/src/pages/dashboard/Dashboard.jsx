@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import NavbarDashboard from "../../components/NavbarDashboard.jsx";
 import CaseDetailsOverlay from "../../components/CaseDetailsOverlay.jsx";
+import Footer from "../../components/Footer.jsx";
 import { apiFetch } from "../../lib/api.js";
 import { useLawyerProfile } from "../../context/AuthContext.jsx";
 
@@ -91,10 +92,10 @@ export default function Dashboard() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen flex flex-col bg-gray-50">
       <NavbarDashboard />
 
-      <div className="mx-auto max-w-6xl px-4 py-8">
+      <div className="flex-1 w-full mx-auto max-w-6xl px-4 py-8">
         {/* Two-line greeting + date */}
         <h1 className="text-2xl font-bold leading-tight">
           {greeting()}
@@ -163,6 +164,8 @@ export default function Dashboard() {
       {openCaseId && (
         <CaseDetailsOverlay caseId={openCaseId} onClose={() => setOpenCaseId(null)} />
       )}
+
+      <Footer />
     </main>
   );
 }
