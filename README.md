@@ -53,13 +53,30 @@ EasyCase is a full-stack web application designed to streamline case management 
 ### Configuration
 
 1.  **Backend:**
-    *   Create a `.env` file in the `backend` directory.
-    *   Add the following environment variables:
+    *   Copy the example environment file and fill in your values:
+        ```bash
+        cp backend/.env.example backend/.env
         ```
-        PORT=5000
-        MONGO_URI=your_mongodb_connection_string
+    *   Configure the variables in `backend/.env` (see `backend/.env.example`):
+        ```env
+        PORT=4000
+        MONGODB_URI=your_mongodb_connection_string
+        CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+        CLERK_SECRET_KEY=your_clerk_secret_key
         JWT_SECRET=your_jwt_secret
         ```
+
+2.  **Frontend:**
+    *   Copy the example environment file and fill in your values:
+        ```bash
+        cp frontend/.env.example frontend/.env
+        ```
+    *   Configure the variables in `frontend/.env` (see `frontend/.env.example`):
+        ```env
+        VITE_API_URL=http://localhost:4000
+        CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+        ```
+    *   Note: `VITE_CLERK_PUBLISHABLE_KEY` is also supported as an alternative to `CLERK_PUBLISHABLE_KEY`.
 
 ## Available Scripts
 
@@ -79,7 +96,7 @@ cd backend
 npm start
 ```
 
-The backend server will be running on `http://localhost:5000`.
+The backend server will be running on `http://localhost:4000`.
 
 ### Frontend
 
