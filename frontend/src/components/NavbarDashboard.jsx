@@ -2,6 +2,12 @@ import { Link, NavLink } from "react-router-dom";
 import { useState } from "react";
 import AppUserButton from "./AppUserButton.jsx";
 import { useLawyerProfile } from "../context/AuthContext.jsx";
+import {
+  getNavLinkClass,
+  getMobileNavLinkClass,
+  NAV_ACTION_SECONDARY,
+  NAV_ACTION_PRIMARY,
+} from "../constants/navStyles.js";
 
 const NAV_ITEMS = [
   {
@@ -43,25 +49,24 @@ const NAV_ITEMS = [
       </svg>
     ),
   },
+  {
+    to: "/contact",
+    label: "Support",
+    icon: (
+      <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9">
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M8.625 9.75a3.375 3.375 0 1 1 5.792 2.357c-.562.573-1.167 1.07-1.484 1.805a2.25 2.25 0 0 0-.183.888v.2M12 18h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+        />
+      </svg>
+    ),
+  },
 ];
 
 export default function NavbarDashboard() {
   const [open, setOpen] = useState(false);
   const { profile } = useLawyerProfile();
-
-  const desktopLinkClass = ({ isActive }) =>
-    `inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm transition-all ${
-      isActive
-        ? "bg-white text-slate-900 font-semibold shadow-xs"
-        : "text-slate-600 hover:text-slate-900 hover:bg-white/60 font-medium"
-    }`;
-
-  const mobileLinkClass = ({ isActive }) =>
-    `flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm transition-colors ${
-      isActive
-        ? "bg-slate-900 text-white font-semibold"
-        : "text-slate-700 hover:bg-slate-100 font-medium"
-    }`;
 
   return (
     <header className="border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
@@ -83,21 +88,41 @@ export default function NavbarDashboard() {
           </div>
         </Link>
 
-        {/* Desktop Segmented Navigation */}
-        <div className="hidden md:flex items-center gap-1 rounded-xl bg-slate-100/90 p-1 border border-slate-200/70">
+        {/* Desktop Primary Links (uniform spacing & button sizing) */}
+        <div className="hidden lg:flex items-center gap-2">
           {NAV_ITEMS.map(({ to, label, icon }) => (
-            <NavLink key={to} to={to} className={desktopLinkClass}>
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) => getNavLinkClass(isActive)}
+            >
               {icon}
               <span>{label}</span>
             </NavLink>
           ))}
         </div>
 
-        {/* Desktop Account Area */}
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+        {/* Desktop Quick Actions + Account */}
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
+          <Link to="/clients?new=1" className={NAV_ACTION_SECONDARY}>
+            <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
+              <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
+            </svg>
+            <span>New Client</span>
+          </Link>
+
+          <Link to="/cases?new=1" className={NAV_ACTION_PRIMARY}>
+            <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
+              <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
+            </svg>
+            <span>New Case</span>
+          </Link>
+
+          <div className="h-6 w-px bg-slate-200 mx-1" aria-hidden="true" />
+
           {profile?.name && (
-            <div className="hidden lg:flex flex-col items-end leading-tight">
-              <span className="text-sm font-semibold text-slate-800 max-w-[160px] truncate">
+            <div className="hidden xl:flex flex-col items-end leading-tight pr-1">
+              <span className="text-sm font-semibold text-slate-800 max-w-[140px] truncate">
                 {profile.name}
               </span>
               {profile.barRegNo && (
@@ -107,15 +132,14 @@ export default function NavbarDashboard() {
               )}
             </div>
           )}
-          <div className="pl-1">
-            <AppUserButton afterSignOutUrl="/login" />
-          </div>
+
+          <AppUserButton afterSignOutUrl="/login" />
         </div>
 
         {/* Mobile Menu Button */}
         <button
           type="button"
-          className="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
+          className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
           aria-expanded={open}
@@ -154,24 +178,41 @@ export default function NavbarDashboard() {
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden border-t border-slate-200/80 bg-white overflow-hidden transition-all duration-300 ease-in-out ${
-          open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        className={`lg:hidden border-t border-slate-200/80 bg-white overflow-hidden transition-all duration-300 ease-in-out ${
+          open ? "max-h-[30rem] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-1.5">
+        <div className="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-2">
           {NAV_ITEMS.map(({ to, label, icon }) => (
             <NavLink
               key={to}
               to={to}
               onClick={() => setOpen(false)}
-              className={mobileLinkClass}
+              className={({ isActive }) => getMobileNavLinkClass(isActive)}
             >
               {icon}
               <span>{label}</span>
             </NavLink>
           ))}
 
-          <div className="mt-2 pt-3 flex items-center justify-between border-t border-slate-100">
+          <div className="grid grid-cols-2 gap-2 pt-1">
+            <Link
+              to="/clients?new=1"
+              onClick={() => setOpen(false)}
+              className={`${NAV_ACTION_SECONDARY} w-full py-2.5`}
+            >
+              + New Client
+            </Link>
+            <Link
+              to="/cases?new=1"
+              onClick={() => setOpen(false)}
+              className={`${NAV_ACTION_PRIMARY} w-full py-2.5`}
+            >
+              + New Case
+            </Link>
+          </div>
+
+          <div className="mt-1 pt-3 flex items-center justify-between border-t border-slate-100">
             <div className="flex flex-col leading-tight">
               <span className="text-sm font-semibold text-slate-800">
                 {profile?.name || "Account"}

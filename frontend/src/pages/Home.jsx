@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@clerk/react";
 import NavbarHome from "../components/NavbarHome.jsx";
 import ThemeBackdrop from "../components/ThemeBackdrop.jsx";
@@ -68,6 +69,15 @@ const STEPS = [
 
 export default function Home() {
   const { isSignedIn } = useAuth();
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const target = document.getElementById(hash.slice(1));
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [hash]);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
@@ -208,7 +218,7 @@ export default function Home() {
       </section>
 
       {/* Core Features */}
-      <section className="py-16 sm:py-20 bg-white">
+      <section id="features" className="scroll-mt-20 py-16 sm:py-20 bg-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-widest text-slate-500">
@@ -239,7 +249,7 @@ export default function Home() {
       </section>
 
       {/* How It Works */}
-      <section className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200/80">
+      <section id="how-it-works" className="scroll-mt-20 py-16 sm:py-20 bg-slate-50 border-y border-slate-200/80">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-widest text-slate-500">

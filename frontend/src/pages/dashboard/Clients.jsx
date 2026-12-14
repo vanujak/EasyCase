@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import NavbarDashboard from "../../components/NavbarDashboard.jsx";
 import { SRI_LANKA_DISTRICTS } from "../../constants/districts.js";
 import { apiFetch } from "../../lib/api.js";
@@ -36,6 +37,16 @@ export default function Clients() {
   }), []);
 
   const [form, setForm] = useState(emptyForm);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  useEffect(() => {
+    if (searchParams.get("new") === "1") {
+      setEditing(null);
+      setForm(emptyForm);
+      setOpen(true);
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, setSearchParams, emptyForm]);
 
   // ---------- LOAD CLIENTS ----------
   const fetchClients = async () => {

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import NavbarDashboard from "../../components/NavbarDashboard.jsx";
 import { SRI_LANKA_DISTRICTS, SRI_LANKA_PROVINCES } from "../../constants/geo.js";
 import { COURT_TYPES } from "../../constants/courts.js";
@@ -28,6 +29,14 @@ export default function Cases() {
 
   const [openCaseModal, setOpenCaseModal] = useState(false);
   const [openCaseId, setOpenCaseId] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  useEffect(() => {
+    if (searchParams.get("new") === "1") {
+      setOpenCaseModal(true);
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   // Confirmation dialog state
   const [confirmDialog, setConfirmDialog] = useState({
